@@ -49,3 +49,5 @@ git diff --stat prior-work-baseline-2026-11-10..main
 git diff prior-work-baseline-2026-11-10..main
 git log --oneline prior-work-baseline-2026-11-10..main
 ```
+
+December 15, 2026: [Corrected benchmark F1 scoring](https://github.com/Hari-Aditya-003/AegisPR-V2-Apart-Research/issues/10) for future measurements. In-memory backend regression tests verify the scoring correction; this is not a new benchmark run, and the dated artifacts remain unchanged.

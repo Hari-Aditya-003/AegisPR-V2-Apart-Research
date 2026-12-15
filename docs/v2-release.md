@@ -60,6 +60,8 @@ python -m app.v2.evaluation --repeats 3 --output ../artifacts/fixture-benchmark.
 
 These measurements test orchestration against fixture-authored oracles. They are not independent review accuracy, real-PR coverage, model comparison, repair generalization, or a ReviewBench score. `validate_external_manifest` checks pinned external PR manifests but does not download or execute those repositories.
 
+Future measurements compute F1 as `2 * TP / (2 * TP + FP + FN)`. False negatives include abstentions on actual positives. A nonzero denominator with no true positives gives F1 of `0`; only a zero denominator gives `null`. Precision, recall, and abstention reporting are unchanged. The corrected scorer changes the harness digest, not the fixture dataset, and does not revise the dated results below.
+
 ### Recorded checks
 
 The November 13 Dell run produced 36 signed reviews from 12 committed fixtures. Each review ran three base and three head checks in the pinned worker images, for 216 executions. The harness detected 24 seeded regressions, recorded three unchanged results, and abstained on nine intentional changes. It used zero model calls. The [fixture summary](../evals/results/2026-11-13-dell-fixture-summary.json) also preserves the earlier JavaScript harness false negative and identifies the corrected harness by digest.

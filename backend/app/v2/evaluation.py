@@ -16,12 +16,14 @@ def score_predictions(rows: list[dict]) -> dict:
     tp = sum(r['truth'] is True and r['prediction'] is True for r in rows)
     fp = sum(r['truth'] is False and r['prediction'] is True for r in rows)
     positive = sum(r['truth'] is True for r in rows)
+    fn = positive - tp  # Includes abstentions on positive cases.
     precision = tp / (tp + fp) if tp + fp else None
     recall = tp / positive if positive else None
+    f1_denominator = 2 * tp + fp + fn
     return {'cases': len(rows), 'true_positives': tp, 'false_positives': fp,
-            'false_negatives_including_abstentions': positive - tp,
+            'false_negatives_including_abstentions': fn,
             'abstentions': sum(r['prediction'] is None for r in rows), 'precision': precision, 'recall': recall,
-            'f1': 2 * precision * recall / (precision + recall) if precision is not None and recall is not None and precision + recall else None}
+            'f1': 2 * tp / f1_denominator if f1_denominator else None}
 
 
 async def run_seeded(service, *, repeats: int = 3, on_progress: Callable[[int], None] | None = None) -> dict:
