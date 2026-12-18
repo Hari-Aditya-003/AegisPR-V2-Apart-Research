@@ -149,7 +149,24 @@ def test_model_findings_require_valid_citations_and_locations():
         validate_model_output(good, ['E1'], {'a.py': {2}})
 
 
-def test_benchmark_scores_do_not_count_abstention_as_a_negative():
+@pytest.mark.parametrize('outcomes,precision,recall,false_negatives,abstentions,f1', [
+    pytest.param([(True, False), (False, True)], 0.0, 0.0, 1, 0, 0.0, id='false-positive-and-false-negative'),
+    pytest.param([(False, True)], 0.0, None, 0, 0, 0.0, id='only-false-positive'),
+    pytest.param([(True, None)], None, 0.0, 1, 1, 0.0, id='only-positive-abstention'),
+    pytest.param([(False, False), (False, None)], None, None, 0, 1, None, id='undefined-denominator'),
+])
+def test_benchmark_f1_distinguishes_zero_from_undefined(
+        outcomes, precision, recall, false_negatives, abstentions, f1):
+    from app.v2.evaluation import score_predictions
+    report = score_predictions([{'truth': truth, 'prediction': prediction} for truth, prediction in outcomes])
+    assert report['precision'] == precision
+    assert report['recall'] == recall
+    assert report['false_negatives_including_abstentions'] == false_negatives
+    assert report['abstentions'] == abstentions
+    assert report['f1'] == f1
+
+
+def test_benchmark_scores_include_positive_abstentions_in_false_negatives():
     from app.v2.evaluation import score_predictions
     report = score_predictions([
         {'truth': True, 'prediction': True}, {'truth': True, 'prediction': None},
@@ -157,4 +174,6 @@ def test_benchmark_scores_do_not_count_abstention_as_a_negative():
     ])
     assert report['precision'] == 0.5
     assert report['recall'] == 0.5
+    assert report['false_negatives_including_abstentions'] == 1
     assert report['abstentions'] == 1 and report['cases'] == 4
+    assert report['f1'] == 0.5
