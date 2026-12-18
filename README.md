@@ -1,5 +1,9 @@
 # AegisPR V2 — Apart Research
 
+## V2 architecture and complete-product roadmap
+
+The V2 architecture review covers the extended evidence workspace and the proposed complete-product roadmap, including gated integration of the original V1 executable verification workflow. See [system architecture](architecture.md) and [architecture decisions](decisions.md) for the proposed design, scope, risks and implementation gates. Architecture decisions are pending owner approval.
+
 This is the separate **Apart Research hackathon development repository**, duplicated from [Hari-Aditya-003/AegisPR](https://github.com/Hari-Aditya-003/AegisPR) on **November 10, 2026**. The original repository remains unchanged.
 
 ## Try AegisPR online
